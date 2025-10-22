@@ -1,0 +1,23 @@
+obsidian:
+  vault_path: "${HOME}/ObsidianVault"
+  briefs_root: "Briefs"
+  running_summary_path: "Briefs/_Running_Summary.md"
+  registry_path: "Briefs/_Registry.md"
+
+generation:
+  model: "gpt-4o"
+  temperature: 0.2
+  max_tokens: 3000
+  include_irac_by_default: true
+  include_counterarguments: true
+
+ppt:
+  theme: "light"
+  slide_title_size: 28
+  body_font_size: 18
+
+defaults:
+  author: "Arshia"
+  tags:
+    - "board-brief"
+    - "gc-brief"
