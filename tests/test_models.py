@@ -21,6 +21,10 @@ def test_brief_input_validation():
     with pytest.raises(ValueError):
         BriefInput(topic="Valid Topic", bullets=[])
 
+    # Invalid: topic too long (max 500 chars)
+    with pytest.raises(ValueError):
+        BriefInput(topic="x" * 501, bullets=["Point"])
+
 
 def test_option_model():
     opt = Option(
@@ -76,3 +80,35 @@ def test_brief_model():
     assert brief.topic == "Test Topic"
     assert len(brief.options) == 1
     assert brief.irac is None  # Optional field
+
+
+def test_brief_model_with_irac():
+    """Test Brief model with IRAC analysis included."""
+    irac = IRACAnalysis(
+        issue="Whether the contract is valid",
+        rule="UCC Article 2 governs sales of goods",
+        application="The agreement involves sale of goods and meets all requirements",
+        conclusion="The contract is valid and enforceable"
+    )
+
+    brief = Brief(
+        topic="Contract Validity Analysis",
+        bluf="Contract is valid and enforceable",
+        options=[
+            Option(title="Proceed", description="Move forward", pros=["Valid"], cons=["None"])
+        ],
+        risks=[
+            Risk(description="Counterparty risk", mitigation="Due diligence", severity="low")
+        ],
+        suggested_ask="Approve contract execution",
+        irac=irac,
+        author="Legal Team",
+        tags=["legal", "contract"],
+        created_at=datetime.now(),
+        version=1,
+        brief_id="test-456"
+    )
+
+    assert brief.irac is not None
+    assert brief.irac.issue == "Whether the contract is valid"
+    assert brief.irac.conclusion == "The contract is valid and enforceable"
