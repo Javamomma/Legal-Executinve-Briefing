@@ -1,0 +1,65 @@
+---
+title: {{ topic }}
+brief_id: {{ brief_id }}
+author: {{ author }}
+created: {{ created_at }}
+tags: {{ tags | tojson }}
+version: {{ version }}
+status: active
+---
+
+# {{ topic }}
+
+## BLUF (Bottom Line Up Front)
+
+{{ bluf }}
+
+## Options
+
+{% for option in options %}
+### {{ loop.index }}. {{ option.title }}
+
+{{ option.description }}
+
+**Pros:**
+{% for pro in option.pros %}
+- {{ pro }}
+{% endfor %}
+
+**Cons:**
+{% for con in option.cons %}
+- {{ con }}
+{% endfor %}
+
+{% endfor %}
+
+## Risks
+
+{% for risk in risks %}
+### Risk {{ loop.index }}: {{ risk.description }}
+
+**Severity:** {{ risk.severity | title }}
+
+**Mitigation:** {{ risk.mitigation }}
+
+{% endfor %}
+
+## Suggested Ask
+
+{{ suggested_ask }}
+
+{% if irac %}
+## Legal Analysis (IRAC)
+
+**Issue:** {{ irac.issue }}
+
+**Rule:** {{ irac.rule }}
+
+**Application:** {{ irac.application }}
+
+**Conclusion:** {{ irac.conclusion }}
+{% endif %}
+
+---
+
+*Generated on {{ created_at }} by {{ author }}*

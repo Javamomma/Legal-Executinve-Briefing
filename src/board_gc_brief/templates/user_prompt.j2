@@ -1,0 +1,15 @@
+**Topic:** {{ topic }}
+
+**Context and Input:**
+
+{% for bullet in bullets %}
+- {{ bullet }}
+{% endfor %}
+
+**Instructions:**
+
+Create an executive brief for this topic. {% if include_irac %}Include IRAC legal analysis.{% else %}Do not include IRAC analysis unless the topic clearly requires legal reasoning.{% endif %}
+
+{% if include_counterarguments %}Present balanced options with counterarguments.{% endif %}
+
+Focus on actionable insights and clear decision points for board-level review.
